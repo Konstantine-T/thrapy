@@ -105,7 +105,10 @@ export default function Menu() {
         </li>
         <li
           className={`dropdown ${
-            router.pathname === "/page-contact" ? "current" : ""
+            router.pathname === "/page-contact" ||
+            router.pathname.startsWith("/interactive")
+              ? "current"
+              : ""
           }`}
         >
           <Link href="/page-contact">ინტერაქციული ელემენტები</Link>
@@ -114,7 +117,9 @@ export default function Menu() {
               <Link href="/page-service">სტრესის მართვის ტექნიკები</Link>
             </li>
             <li>
-              <Link href="/page-service-details">შფოთვის მართვა</Link>
+              <Link href="/interactive/anxiety-screening">
+                შფოთვითი აშლილობის სკრინინგი
+              </Link>
             </li>
             <li>
               <Link href="/page-service-details2">
