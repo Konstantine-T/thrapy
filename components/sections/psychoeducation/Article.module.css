@@ -1,0 +1,1118 @@
+/* Shared styles for the psychoeducation articles (StressImpact.js, AnxietyPanic.js, Burnout.js, Trauma.js,
+   SuicidePrevention.js).
+   Colours, radii and font sizes come from the theme variables in public/css/style.css. */
+
+.article {
+  --si-accent: var(--bs-primary);
+  --si-tint: var(--bs-primary-bg-subtle);
+  --si-radius: var(--bs-border-radius);
+  --si-shadow: 0 1px 2px 1px rgba(76, 12, 112, 0.08);
+  font-size: var(--bs-body-font-size-md);
+  line-height: 1.7;
+}
+
+.article :where(p) {
+  margin: 0 0 1em;
+}
+
+.article :where(p:last-child) {
+  margin-bottom: 0;
+}
+
+.article :where(img) {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+/* For articles illustrated with scanned drawings on slightly off-white paper:
+   lifting the brightness a touch turns that paper pure white, so no box
+   shows around the drawings on white cards. */
+.scans :where(img) {
+  filter: brightness(1.05);
+}
+
+.article :where(figure) {
+  margin: 0;
+}
+
+.article :where(strong) {
+  color: var(--bs-dark);
+}
+
+/* ---- Sections and headings ---- */
+
+.section {
+  padding: 88px 0;
+}
+
+.section:first-child {
+  padding-top: 56px;
+}
+
+.sectionTint {
+  background-color: var(--si-tint);
+}
+
+.heading {
+  font-size: 42px;
+  line-height: 1.25;
+  margin: 0 0 40px;
+  text-align: center;
+}
+
+.headingLeft {
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.subheading {
+  font-size: 32px;
+  line-height: 1.3;
+  margin: 0 0 28px;
+  text-align: center;
+}
+
+.lead {
+  color: var(--si-accent);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 auto 32px;
+  max-width: 860px;
+  text-align: center;
+}
+
+.block + .block {
+  margin-top: 80px;
+}
+
+.card {
+  background-color: var(--bs-white);
+  border-radius: var(--si-radius);
+  box-shadow: var(--si-shadow);
+}
+
+/* ---- Introduction ---- */
+
+.narrow {
+  margin: 0 auto;
+  max-width: 920px;
+}
+
+.cover img {
+  width: 100%;
+}
+
+.cover + .note {
+  margin-top: 40px;
+}
+
+.publisher {
+  color: var(--bs-dark);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 20px 0 48px;
+  text-align: center;
+}
+
+.publisher span {
+  color: var(--si-accent);
+  font-weight: 800;
+  margin-left: 6px;
+}
+
+.note {
+  background-color: var(--si-tint);
+  border-radius: var(--si-radius);
+  padding: 40px 48px;
+}
+
+.note strong {
+  color: var(--bs-dark);
+  font-weight: 800;
+}
+
+/* Portrait cover drawing beside the opening text. */
+.hero {
+  align-items: center;
+  display: grid;
+  gap: 64px;
+  grid-template-columns: 380px minmax(0, 1fr);
+}
+
+.hero figure img {
+  width: 100%;
+}
+
+.hero .publisher {
+  margin: 16px 0 0;
+}
+
+.hero .publisher span {
+  display: block;
+  margin-left: 0;
+}
+
+/* A readable column of running text; children are spaced evenly. */
+.prose {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 auto;
+  max-width: 920px;
+}
+
+.prose > :where(p) {
+  margin: 0;
+}
+
+.prose .bullets {
+  margin: 0;
+  max-width: none;
+}
+
+.prose .footnotes {
+  margin-top: 0;
+}
+
+.article .gapTop {
+  margin-top: 40px;
+}
+
+/* Tinted panels turn white when they sit on a tinted section. */
+.sectionTint .note,
+.sectionTint .bullets {
+  background-color: var(--bs-white);
+  box-shadow: var(--si-shadow);
+}
+
+/* ---- Footnotes ---- */
+
+.fnRef {
+  color: var(--si-accent);
+  display: inline;
+  font-weight: 700;
+  padding: 0 2px;
+  scroll-margin-top: 180px;
+}
+
+.fnRef:hover {
+  text-decoration: underline;
+}
+
+.footnotes {
+  color: #676d75;
+  font-size: 15px;
+  line-height: 1.6;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 18px 0 0;
+  position: relative;
+}
+
+.footnotes::before {
+  background-color: var(--bs-border-color);
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 140px;
+}
+
+.footnotes li {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: 1.2em minmax(0, 1fr);
+  scroll-margin-top: 180px;
+}
+
+.footnotes li + li {
+  margin-top: 8px;
+}
+
+.footnotes li:target {
+  color: var(--bs-dark);
+}
+
+.fnNum {
+  color: var(--si-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---- Types of stress ---- */
+
+.types {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.typeCard {
+  padding: 32px;
+}
+
+.typeMedia {
+  align-items: center;
+  display: flex;
+  height: 280px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.typeMedia img {
+  max-height: 100%;
+  width: auto;
+}
+
+.rounded {
+  border-radius: 16px;
+}
+
+.typeTitle {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+
+.aka {
+  color: var(--bs-body-color);
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* ---- Symptoms ---- */
+
+.wideFigure {
+  margin: 0 auto;
+  max-width: 900px;
+}
+
+.wideFigure img {
+  width: 100%;
+}
+
+.panels {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  list-style: none;
+  margin: 0 auto;
+  max-width: 760px;
+  padding: 0;
+}
+
+.panels li {
+  width: 220px;
+}
+
+.panels img {
+  width: 100%;
+}
+
+.bullets {
+  background-color: var(--si-tint);
+  border-radius: var(--si-radius);
+  list-style: none;
+  margin: 0 auto;
+  max-width: 760px;
+  padding: 32px 40px;
+}
+
+/* The same bullet list without the panel around it. */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bullets li,
+.list li {
+  padding-left: 28px;
+  position: relative;
+}
+
+.bullets li + li,
+.list li + li {
+  margin-top: 10px;
+}
+
+/* A longer list of short items, set in two columns on wide screens. */
+.twoCol {
+  display: grid;
+  gap: 14px 48px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.twoCol li + li {
+  margin-top: 0;
+}
+
+/* A term with its explanation underneath. */
+.defs strong {
+  color: var(--bs-dark);
+  display: block;
+}
+
+.bullets li::before,
+.list li::before {
+  background-color: var(--si-accent);
+  border-radius: 50%;
+  content: "";
+  height: 8px;
+  left: 4px;
+  position: absolute;
+  top: 0.68em;
+  width: 8px;
+}
+
+/* The diagram's hand-lettered labels are too small to read on phones,
+   so the same labels are repeated as a list there. */
+.mobileOnly {
+  display: none;
+  margin-top: 24px;
+}
+
+/* ---- Effects on the body ---- */
+
+.systems {
+  display: grid;
+  gap: 30px;
+}
+
+.system {
+  align-items: center;
+  display: grid;
+  gap: 56px;
+  grid-template-columns: 280px minmax(0, 1fr);
+  padding: 40px 48px;
+  scroll-margin-top: 180px;
+}
+
+.system figure img {
+  width: 100%;
+}
+
+.systemTitle {
+  font-size: 28px;
+  line-height: 1.3;
+  margin: 0 0 18px;
+}
+
+/* ---- Effects on the mind ---- */
+
+.callout {
+  border: 3px solid var(--si-accent);
+  border-radius: 32px;
+  padding: 36px 44px;
+}
+
+.split {
+  align-items: center;
+  display: grid;
+  gap: 56px;
+  grid-template-columns: 300px minmax(0, 1fr);
+  margin-top: 80px;
+}
+
+.splitReverse {
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.splitReverse figure {
+  order: 2;
+}
+
+.split figure img {
+  width: 100%;
+}
+
+/* The fire-engine drawing has a band of empty paper above the crane. */
+.cropTop {
+  aspect-ratio: 656 / 1400;
+  overflow: hidden;
+}
+
+.article .cropTop img {
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+.stack {
+  display: grid;
+  gap: 20px;
+}
+
+.bubble {
+  background-color: var(--si-tint);
+  border-radius: 28px;
+  padding: 28px 32px;
+}
+
+.takeaway {
+  border-left: 4px solid var(--si-accent);
+  color: var(--si-accent);
+  font-weight: 600;
+  padding: 4px 0 4px 24px;
+}
+
+/* ---- Aggravating factors ---- */
+
+.intro {
+  margin: 0 auto 40px;
+  max-width: 920px;
+  text-align: center;
+}
+
+/* A one-line introduction sitting directly under a section heading. */
+.heading + .intro {
+  margin-bottom: 32px;
+  margin-top: -16px;
+}
+
+.factorFigure {
+  margin: 0 auto 30px;
+  max-width: 1000px;
+  padding: 24px;
+}
+
+.factorFigure img {
+  width: 100%;
+}
+
+.factors {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 auto;
+  max-width: 1000px;
+}
+
+.factor {
+  padding: 32px 36px;
+}
+
+.factorWide {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.factorTitle {
+  font-size: 20px;
+  line-height: 1.45;
+  margin: 0 0 10px;
+}
+
+/* ---- References ---- */
+
+.refs {
+  font-size: 16px;
+  line-height: 1.7;
+  list-style: none;
+  margin: 0 auto;
+  max-width: 920px;
+  padding: 0;
+}
+
+.refs li {
+  overflow-wrap: anywhere;
+  padding-left: 2.2em;
+  text-indent: -2.2em;
+}
+
+.refs li + li {
+  margin-top: 14px;
+}
+
+.refs a {
+  color: var(--si-accent);
+  display: inline;
+  font-family: inherit;
+  text-decoration: underline;
+}
+
+.refs a:hover {
+  color: var(--bs-secondary);
+}
+
+/* ---- Anxiety article: comparison, infographics, flow ---- */
+
+.compare {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 14px;
+}
+
+.compareCard {
+  padding: 32px 36px;
+}
+
+.compareTitle {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0 0 20px;
+}
+
+.compareTitle::after {
+  background-color: var(--bs-secondary);
+  border-radius: 2px;
+  content: "";
+  display: block;
+  height: 4px;
+  margin-top: 12px;
+  width: 48px;
+}
+
+.compareAccent .compareTitle::after {
+  background-color: var(--si-accent);
+}
+
+/* An infographic that has its own pale background: the panel continues it. */
+.tintedFigure {
+  background-color: #eff9fa;
+  border-radius: var(--si-radius);
+  margin: 0 auto;
+  max-width: 890px;
+  padding: 24px;
+}
+
+.tintedFigure img {
+  margin: 0 auto;
+}
+
+.figureCard {
+  margin: 40px auto 0;
+  max-width: 939px;
+  padding: 24px;
+}
+
+.figureCard img {
+  margin: 0 auto;
+}
+
+.textCard {
+  padding: 36px 40px;
+}
+
+/* Steps joined by arrows: a row on wide screens, a column on narrow ones. */
+.flow {
+  display: grid;
+  gap: 48px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  margin: 48px 0;
+  padding: 0;
+}
+
+.flow li {
+  align-items: center;
+  background-color: var(--si-accent);
+  border-radius: 20px;
+  color: var(--bs-white);
+  display: flex;
+  font-size: 17px;
+  font-weight: 600;
+  justify-content: center;
+  line-height: 1.45;
+  min-height: 128px;
+  padding: 20px 16px;
+  position: relative;
+  text-align: center;
+}
+
+.flow li:last-child {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.flow .fnRef {
+  color: var(--bs-secondary);
+}
+
+.flow li + li::before {
+  background-color: var(--bs-secondary);
+  content: "";
+  height: 3px;
+  left: -40px;
+  position: absolute;
+  top: calc(50% - 1.5px);
+  width: 24px;
+}
+
+.flow li + li::after {
+  border-bottom: 7px solid transparent;
+  border-left: 10px solid var(--bs-secondary);
+  border-top: 7px solid transparent;
+  content: "";
+  left: -18px;
+  position: absolute;
+  top: calc(50% - 7px);
+}
+
+/* ---- Trauma article: quote, tiles, numbered cards, icon grid, recommendations ---- */
+
+.photo {
+  border-radius: var(--si-radius);
+}
+
+.quote p {
+  color: var(--si-accent);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 14px;
+}
+
+.quote cite {
+  color: var(--bs-body-color);
+  display: block;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.credits {
+  border-top: 1px solid var(--bs-border-color);
+  font-size: 16px;
+  line-height: 1.6;
+  margin-top: 32px;
+  padding-top: 24px;
+}
+
+.credits p {
+  margin: 0 0 10px;
+}
+
+.credits strong {
+  color: var(--si-accent);
+}
+
+/* Short statements shown as a row of equal tiles. */
+.tiles {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tiles li {
+  align-items: center;
+  background-color: var(--si-tint);
+  border-radius: 20px;
+  color: var(--bs-dark);
+  display: flex;
+  font-weight: 600;
+  justify-content: center;
+  line-height: 1.45;
+  min-height: 96px;
+  padding: 18px 20px;
+  text-align: center;
+}
+
+.sectionTint .tiles li {
+  background-color: var(--bs-white);
+  box-shadow: var(--si-shadow);
+}
+
+/* Numbered cards; the number comes from a counter. */
+.steps {
+  counter-reset: step;
+  display: grid;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.steps > li {
+  align-items: center;
+  background-color: var(--si-tint);
+  border-radius: 28px;
+  counter-increment: step;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 52px minmax(0, 1fr);
+  padding: 24px 32px;
+}
+
+.steps > li::before {
+  align-items: center;
+  background-color: var(--si-accent);
+  border-radius: 50%;
+  color: var(--bs-white);
+  content: counter(step);
+  display: flex;
+  font-size: 22px;
+  font-weight: 800;
+  height: 52px;
+  justify-content: center;
+  width: 52px;
+}
+
+/* Symptoms, each with a small line icon. */
+.iconGrid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.iconGrid li {
+  align-items: center;
+  background-color: var(--bs-white);
+  border-radius: 20px;
+  box-shadow: var(--si-shadow);
+  color: var(--bs-dark);
+  display: grid;
+  font-weight: 600;
+  gap: 18px;
+  grid-template-columns: 48px minmax(0, 1fr);
+  line-height: 1.45;
+  padding: 20px 24px;
+}
+
+.article .iconGrid img {
+  height: 44px;
+  margin: 0 auto;
+  max-width: 48px;
+  width: auto;
+}
+
+/* A last item left alone on its row takes the whole row. */
+.iconGrid li:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}
+
+.recs {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recs li {
+  padding: 32px 36px;
+}
+
+.recWide {
+  border: 3px solid var(--si-accent);
+  grid-column: 1 / -1;
+}
+
+/* ---- Suicide-prevention article: card grids, sign columns, phrases ---- */
+
+/* The cover layout with the picture on the right and top-aligned text. */
+.heroReverse {
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 380px;
+}
+
+.heroReverse figure {
+  order: 2;
+}
+
+.sectionTint .steps > li {
+  background-color: var(--bs-white);
+  box-shadow: var(--si-shadow);
+}
+
+.sectionTint .callout {
+  background-color: var(--bs-white);
+}
+
+/* Cards with a title and a short text, three to a row. */
+.cardGrid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cardGrid > li {
+  background-color: var(--si-tint);
+  border-radius: 20px;
+  padding: 26px;
+  text-align: center;
+}
+
+.sectionTint .cardGrid > li {
+  background-color: var(--bs-white);
+  box-shadow: var(--si-shadow);
+}
+
+.cardGrid > li:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}
+
+.cardGrid .signCard {
+  text-align: left;
+}
+
+.cardTitle {
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+
+.cardLead {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.badge {
+  align-items: center;
+  background-color: var(--si-accent);
+  border-radius: 50%;
+  color: var(--bs-white);
+  display: inline-flex;
+  font-size: 20px;
+  font-weight: 800;
+  height: 44px;
+  justify-content: center;
+  margin-bottom: 14px;
+  width: 44px;
+}
+
+/* A phrase to avoid, followed by a better alternative. */
+.avoid {
+  color: #b42318;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 14px;
+}
+
+.betterLabel {
+  color: var(--si-accent);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.article .compareCard img {
+  height: 44px;
+  margin-bottom: 14px;
+  width: auto;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1199px) {
+  .system {
+    gap: 40px;
+    grid-template-columns: 240px minmax(0, 1fr);
+    padding: 36px;
+  }
+
+  .split {
+    gap: 40px;
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .splitReverse {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+}
+
+@media (max-width: 991px) {
+  .types {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 auto;
+    max-width: 560px;
+  }
+
+  .system,
+  .split,
+  .splitReverse {
+    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .system figure,
+  .split figure {
+    margin: 0 auto;
+    max-width: 260px;
+    order: 0;
+    width: 100%;
+  }
+
+  .hero {
+    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tiles,
+  .iconGrid,
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cardGrid > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .heroReverse figure {
+    order: 0;
+  }
+
+  .hero figure {
+    margin: 0 auto;
+    max-width: 300px;
+  }
+
+  .flow {
+    gap: 40px;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 40px auto;
+    max-width: 420px;
+  }
+
+  .flow li {
+    min-height: 0;
+    padding: 18px 20px;
+  }
+
+  .flow li + li::before {
+    height: 18px;
+    left: calc(50% - 1.5px);
+    top: -34px;
+    width: 3px;
+  }
+
+  .flow li + li::after {
+    border-bottom: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 10px solid var(--bs-secondary);
+    left: calc(50% - 7px);
+    top: -17px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 56px 0;
+  }
+
+  .heading {
+    font-size: 30px;
+    margin-bottom: 28px;
+  }
+
+  .subheading {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
+  .lead {
+    font-size: 19px;
+  }
+
+  .block + .block,
+  .split {
+    margin-top: 56px;
+  }
+
+  .publisher {
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+
+  .note,
+  .callout,
+  .bullets,
+  .bubble,
+  .factor,
+  .system,
+  .typeCard,
+  .compareCard,
+  .textCard {
+    padding: 24px;
+  }
+
+  .compare,
+  .twoCol,
+  .iconGrid,
+  .recs,
+  .cardGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quote p {
+    font-size: 24px;
+  }
+
+  .steps > li {
+    gap: 16px;
+    grid-template-columns: 40px minmax(0, 1fr);
+    padding: 20px;
+  }
+
+  .steps > li::before {
+    font-size: 18px;
+    height: 40px;
+    width: 40px;
+  }
+
+  .recs li {
+    padding: 24px;
+  }
+
+  .tiles {
+    gap: 14px;
+  }
+
+  .tiles li {
+    padding: 14px;
+  }
+
+  .tintedFigure,
+  .figureCard {
+    padding: 12px;
+  }
+
+  .systemTitle {
+    font-size: 24px;
+  }
+
+  .panels {
+    gap: 14px;
+  }
+
+  .panels li {
+    width: calc(50% - 7px);
+  }
+
+  .mobileOnly {
+    display: block;
+  }
+
+  .factors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .factorWide {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .factorFigure {
+    padding: 12px;
+  }
+}

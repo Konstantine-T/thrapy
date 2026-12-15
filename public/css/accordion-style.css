@@ -1,0 +1,78 @@
+/* ==== FAQs Sectiom ===== */
+.faq-box-style1 .accordion-box {
+  position: relative;
+}
+.faq-box-style1 .accordion-box .block {
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid #E0E4E8;
+  position: relative;
+}
+.faq-box-style1 .accordion-box .block .acc-btn {
+  background-color: transparent;
+  border-radius: 0 !important;
+  box-shadow: none;
+  color: var(--bs-dark);
+  cursor: pointer;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  padding: 24px 0 23px;
+  position: relative;
+}
+@media only screen and (max-width: 575px){
+  .faq-box-style1 .accordion-box .block .acc-btn{
+    font-size: 18px;
+  }
+  .office_hour_list .area_title{
+    font-size: 28px;
+  }
+}
+.faq-box-style1 .accordion-box .block .acc-btn .icon {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  height: 35px;
+  font-size: 24px;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  line-height: 2;
+  color: var(--bs-dark);
+  -webkit-transition: all 500ms ease;
+  transition: all 500ms ease;
+}
+.faq-box-style1 .accordion-box .block .acc-btn.active {
+  color: var(--bs-primary);
+}
+.faq-box-style1 .accordion-box .block .acc-btn.active .icon {
+  color: var(--bs-primary);
+}
+.faq-box-style1 .accordion-box .block .acc-btn.active .icon:before {
+  content: "\2013";
+}
+.faq-box-style1 .accordion-box .block .acc-content {
+  position: relative;
+  display: none;
+  transition: all 300ms ease;
+}
+.faq-box-style1 .accordion-box .block .acc-content .content {
+  position: relative;
+  padding: 0 0 22px;
+  transition: all 300ms ease;
+}
+.faq-box-style1 .accordion-box .block .acc-content .content .text {
+  display: block;
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--bs-accordion-color);
+  margin-bottom: 0;
+}
+.faq-box-style1 .accordion-box .block .acc-content.current {
+  display: block;
+}
