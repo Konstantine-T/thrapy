@@ -1,18 +1,57 @@
 import Link from "next/link";
 import Menu from "./Menu";
 import MobileMenu from "./MobileMenu";
+import styles from "./Header1.module.css";
+
+// Phones and tablets get the emblem alone; the full-width file has wide empty
+// margins that push it away from the corner.
+function Logo() {
+  return (
+    <Link href="/" className={styles.logoLink} aria-label="მთავარი გვერდი">
+      <picture>
+        <source
+          media="(max-width: 991px)"
+          srcSet="/images/site_logo/esgovlogo-mark.png"
+        />
+        <img
+          src="/images/site_logo/esgovlogo.png"
+          alt=""
+          className={styles.logoImage}
+        />
+      </picture>
+    </Link>
+  );
+}
+
+function BurgerButton({ isOpen, onClick }) {
+  return (
+    <button
+      type="button"
+      className={styles.burger}
+      aria-label="მენიუს გახსნა"
+      aria-expanded={isOpen}
+      aria-controls="mobile-menu"
+      onClick={onClick}
+    >
+      <span />
+      <span />
+      <span />
+    </button>
+  );
+}
 
 export default function Header1({
   scroll,
   isMobileMenu,
   handleMobileMenu,
+  closeMobileMenu,
   isSearch,
   handleSearch,
 }) {
   return (
     <>
       <header
-        className={`main-header header-style2 ${
+        className={`main-header header-style2 ${styles.header} ${
           isSearch ? "moblie-search-active" : ""
         }`}
       >
@@ -20,18 +59,9 @@ export default function Header1({
           <div className="container">
             {/* Main box */}
             <div className="main-wrapper">
-              <div className="logo-box">
+              <div className={`logo-box ${styles.brand}`}>
                 <div className="logo">
-                  <Link href="/">
-                    <img
-                      src="/images/site_logo/esgovlogo.png"
-                      alt=""
-                      style={{
-                        maxHeight: "80px",
-                        width: "auto",
-                      }}
-                    />
-                  </Link>
+                  <Logo />
                 </div>
               </div>
 
@@ -40,6 +70,7 @@ export default function Header1({
                   <Menu />
                 </nav>
               </div>
+              <BurgerButton isOpen={isMobileMenu} onClick={handleMobileMenu} />
               {/* <div className="outer-box">
             <Link className="btn_hotline d-none d-md-block" href="tel:+123456789">
               <span className="btn_icon">
@@ -52,54 +83,6 @@ export default function Header1({
             </div>
           </div>
         </div>
-        {/* Mobile Menu  */}
-        <div className="mobile-menu">
-          <div className="menu-backdrop" onClick={handleMobileMenu} />
-
-          <nav className="menu-box">
-            <div className="upper-box">
-              <div className="nav-logo d-block d-lg-none">
-                <Link href="/">
-                  <img
-                    src="/images/site_logo/esgovlogo.png"
-                    alt=""
-                    style={{
-                      maxHeight: "80px",
-                      width: "auto",
-                    }}
-                  />
-                </Link>
-              </div>
-              <div className="close-btn" onClick={handleMobileMenu}>
-                <i className="icon fa fa-times" />
-              </div>
-            </div>
-            <MobileMenu />
-            <ul className="social-links">
-              <li>
-                <Link href="/#">
-                  <i className="fab fa-twitter" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/#">
-                  <i className="fab fa-facebook-f" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/#">
-                  <i className="fab fa-pinterest" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/#">
-                  <i className="fab fa-instagram" />
-                </Link>
-              </li>
-            </ul>
-          </nav>
-        </div>
-        {/* End Mobile Menu */}
         {/* Header Search */}
         {/*    <div className="search-popup">
       <span className="search-back-drop" onClick={handleSearch} />
@@ -123,17 +106,8 @@ export default function Header1({
           <div className="container">
             <div className="inner-container">
               {/*Logo*/}
-              <div className="logo">
-                <Link href="/">
-                  <img
-                    src="/images/site_logo/esgovlogo.png"
-                    alt=""
-                    style={{
-                      maxHeight: "80px",
-                      width: "auto",
-                    }}
-                  />
-                </Link>
+              <div className={`logo ${styles.stickyBrand}`}>
+                <Logo />
               </div>
               {/*Right Col*/}
               <div className="nav-wrapper">
@@ -144,16 +118,17 @@ export default function Header1({
                   </div>
                 </nav>
                 {/* Main Menu End*/}
-                {/*Mobile Navigation Toggler*/}
-                <div className="mobile-nav-toggler" onClick={handleMobileMenu}>
-                  <span className="icon lnr-icon-bars" />
-                </div>
+                <BurgerButton
+                  isOpen={isMobileMenu}
+                  onClick={handleMobileMenu}
+                />
               </div>
             </div>
           </div>
         </div>
         {/* End Sticky Menu */}
       </header>
+      <MobileMenu isOpen={isMobileMenu} onClose={closeMobileMenu} />
     </>
   );
 }

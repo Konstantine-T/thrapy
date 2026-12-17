@@ -1,0 +1,80 @@
+/* The logo keeps the size it had on desktop; the selectors are this long
+   only to outrank the template's own logo rules. */
+:global(.main-header) :global(.logo) img.logoImage {
+  width: auto;
+  max-height: 80px;
+}
+
+/* Menu button, shown where the desktop menu is hidden. */
+.burger {
+  display: none;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--bs-primary-bg-subtle);
+  color: var(--bs-primary);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.burger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.burger:active {
+  transform: scale(0.92);
+}
+
+.burger:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+/* Phones and tablets: a compact bar with a small logo in the left corner
+   and the menu button on the right. */
+@media (max-width: 991px) {
+  :global(.main-header).header {
+    padding: 0;
+  }
+
+  :global(.main-header) :global(.header-lower) :global(.logo-box).brand {
+    min-width: 0;
+    padding: 10px 0;
+  }
+
+  :global(.sticky-header) :global(.logo).stickyBrand {
+    padding: 8px 0;
+  }
+
+  .logoLink {
+    display: block;
+    line-height: 0;
+  }
+
+  :global(.main-header) :global(.logo) img.logoImage {
+    width: 48px;
+    height: 48px;
+    max-height: none;
+  }
+
+  :global(.sticky-header) :global(.logo) img.logoImage {
+    width: 40px;
+    height: 40px;
+  }
+
+  .burger {
+    display: inline-flex;
+  }
+}

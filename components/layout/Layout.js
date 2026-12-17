@@ -10,10 +10,15 @@ export default function Layout({ headerStyle, footerStyle, headTitle, breadcrumb
     const [scroll, setScroll] = useState(0)
     // Moblile Menu
     const [isMobileMenu, setMobileMenu] = useState(false)
-    const handleMobileMenu = () => {
-        setMobileMenu(!isMobileMenu)
-        !isMobileMenu ? document.body.classList.add("mobile-menu-visible") : document.body.classList.remove("mobile-menu-visible")
-    }
+    const handleMobileMenu = () => setMobileMenu((open) => !open)
+    const closeMobileMenu = () => setMobileMenu(false)
+
+    // The body class stops the page behind the open menu from scrolling. It is
+    // also cleared when the page is left, so it never outlives the menu.
+    useEffect(() => {
+        document.body.classList.toggle("mobile-menu-visible", isMobileMenu)
+        return () => document.body.classList.remove("mobile-menu-visible")
+    }, [isMobileMenu])
 
     const [isSearch, setSearch] = useState(false)
     const handleSearch = () => setSearch(!isSearch)
@@ -31,8 +36,8 @@ export default function Layout({ headerStyle, footerStyle, headTitle, breadcrumb
         <>
             <PageHead headTitle={headTitle} />
             <div className="page-wrapper" id="top">
-                {!headerStyle && <Header1 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} isSearch={isSearch} handleSearch={handleSearch} />}
-                {headerStyle == 1 ? <Header1 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} isSearch={isSearch} handleSearch={handleSearch} /> : null}
+                {!headerStyle && <Header1 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} closeMobileMenu={closeMobileMenu} isSearch={isSearch} handleSearch={handleSearch} />}
+                {headerStyle == 1 ? <Header1 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} closeMobileMenu={closeMobileMenu} isSearch={isSearch} handleSearch={handleSearch} /> : null}
 
                 <main className="main">
                     {breadcrumbTitle && <Breadcrumb breadcrumbTitle={breadcrumbTitle} />}
